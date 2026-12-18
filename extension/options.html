@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Anger Translator settings</title>
+    <style>
+      :root { color-scheme: light dark; --line: color-mix(in srgb, currentColor 18%, transparent); --accent: #c9412d; }
+      body { font: 15px/1.5 system-ui, sans-serif; max-width: 620px; margin: 40px auto; padding: 0 20px; }
+      h1 { font-size: 22px; margin: 0 0 4px; }
+      p.lede, .hint { opacity: 0.75; }
+      .hint { font-size: 13px; margin: 4px 0 0; }
+      fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 22px 0; padding: 14px 18px 18px; }
+      legend { font-weight: 600; padding: 0 6px; }
+      label { display: block; margin-top: 12px; font-weight: 500; }
+      label.inline { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+      input[type="text"], input[type="password"], input[type="number"], select, textarea {
+        width: 100%; box-sizing: border-box; margin-top: 4px; padding: 7px 9px; font: inherit;
+        border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit;
+      }
+      input[type="number"] { width: 90px; }
+      textarea { min-height: 90px; resize: vertical; }
+      button { font: inherit; padding: 7px 16px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+      button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+      .row { display: flex; gap: 10px; align-items: center; margin-top: 16px; }
+      #status { font-size: 13px; }
+      #result { white-space: pre-wrap; margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: color-mix(in srgb, currentColor 7%, transparent); }
+      #result:empty, [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <h1>Anger Translator</h1>
+    <p class="lede">Checks each Slack message as you send it. Heated drafts are rewritten for you to review; calm ones go straight out.</p>
+
+    <form id="settings">
+      <fieldset>
+        <legend>AI provider</legend>
+        <label>Provider
+          <select name="provider">
+            <option value="gemini">Google Gemini (free key, fastest to set up)</option>
+            <option value="openai">OpenAI-compatible (OpenAI, OpenRouter, Ollama, LM Studio…)</option>
+          </select>
+        </label>
+        <label data-for="openai" hidden>API base URL
+          <input type="text" name="baseUrl" placeholder="https://api.openai.com/v1  or  http://localhost:11434/v1" />
+        </label>
+        <label>API key
+          <input type="password" name="apiKey" autocomplete="off" />
+        </label>
+        <p class="hint" data-for="gemini">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">aistudio.google.com/apikey</a>. It is stored only in this browser.</p>
+        <p class="hint" data-for="openai" hidden>Leave the key empty for a local server such as Ollama. It is stored only in this browser.</p>
+        <label>Model
+          <input type="text" name="model" />
+        </label>
+        <p class="hint">Pick a small, fast model: the check runs on every message you send.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Rewrites</legend>
+        <label>Share of rewrites that get an emoji (%)
+          <input type="number" name="emojiPercent" min="0" max="100" step="5" />
+        </label>
+        <label>Your style notes (optional)
+          <textarea name="extraInstructions" placeholder="e.g. Keep everything lowercase. Never use exclamation points. British spelling."></textarea>
+        </label>
+        <label class="inline"><input type="checkbox" name="paused" /> Pause checking (send everything as written)</label>
+      </fieldset>
+
+      <div class="row">
+        <button class="primary" type="submit">Save</button>
+        <span id="status" role="status"></span>
+      </div>
+    </form>
+
+    <fieldset>
+      <legend>Try it</legend>
+      <label>A draft to test with your saved settings
+        <textarea id="draft">are you kidding me? i asked for this three days ago. how hard is it to send one file</textarea>
+      </label>
+      <div class="row"><button id="test" type="button">Test</button></div>
+      <div id="result" role="status"></div>
+    </fieldset>
+
+    <p class="hint">Your draft and the last few messages of the conversation are sent to the provider above each time you press Send in Slack. Nothing is sent anywhere else.</p>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

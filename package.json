@@ -1,0 +1,14 @@
+{
+  "name": "angertranslator",
+  "version": "1.0.0",
+  "description": "Checks every Slack message before it sends and rewrites the heated ones into something kind and constructive.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node desktop/agent.mjs check",
+    "package": "rm -f angertranslator-extension.zip && cd extension && zip -qr ../angertranslator-extension.zip . -x '*.DS_Store' -x 'icons/icon.svg'"
+  }
+}
